@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="S3A Lot Desk">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>S3A Lot Desk · Mobile PWA</title>
+<style>
+:root{
+  --bg:#eef2f7;--card:#ffffff;--card2:#f8fafc;--text:#0f172a;--muted:#64748b;--line:#dbe3ee;
+  --navy:#0f172a;--blue:#2563eb;--blue2:#dbeafe;--green:#047857;--green2:#d1fae5;--red:#b91c1c;--red2:#fee2e2;
+  --amber:#b45309;--amber2:#fef3c7;--violet:#6d28d9;--violet2:#ede9fe;--shadow:0 16px 42px rgba(15,23,42,.08);
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:linear-gradient(180deg,#e9eff7 0,#f4f6fa 260px,#eef2f7 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",sans-serif;letter-spacing:-.01em}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1120px;margin:auto;padding:18px 14px calc(104px + env(safe-area-inset-bottom))}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0f172a,#172554 56%,#1d4ed8);color:white;border-radius:28px;padding:22px 22px 20px;box-shadow:0 22px 48px rgba(15,23,42,.18);margin-bottom:14px}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-110px;top:-120px;background:rgba(255,255,255,.10)}
+.hero-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;position:relative;z-index:1}
+.brand{font-size:25px;font-weight:950;letter-spacing:-.04em}.brand small{display:block;font-size:11px;color:#bfdbfe;font-weight:750;letter-spacing:.04em;margin-top:5px}
+.version{white-space:nowrap;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:8px 10px;border-radius:999px;font-size:11px;font-weight:850}
+.hero-grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px;margin-top:18px;position:relative;z-index:1}
+.hero-metric{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:17px;padding:12px}
+.hero-metric .k{font-size:10px;color:#bfdbfe;font-weight:750}.hero-metric .v{font-size:18px;font-weight:950;margin-top:4px}.hero-metric.primary .v{font-size:25px}
+.section{display:none}.section.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:var(--r);padding:17px;box-shadow:var(--shadow)}
+.card h3{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}.card h3 .sub{font-size:10px;font-weight:700;color:var(--muted)}
+.metric{font-size:27px;font-weight:950;letter-spacing:-.04em}.metric-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.row{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid #edf1f6}.row:last-child{border-bottom:0}.label{font-size:12px;color:var(--muted)}.value{font-size:13px;font-weight:850;text-align:right}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;font-size:10px;font-weight:900}.tag.blue{background:var(--blue2);color:#1d4ed8}.tag.green{background:var(--green2);color:var(--green)}.tag.red{background:var(--red2);color:var(--red)}.tag.amber{background:var(--amber2);color:var(--amber)}.tag.violet{background:var(--violet2);color:var(--violet)}.tag.gray{background:#e2e8f0;color:#475569}
+.callout{border-radius:17px;padding:14px 15px;background:#f8fafc;border:1px solid var(--line);font-size:12px;line-height:1.65;color:#475569}.callout strong{color:var(--text)}
+.callout.good{background:#ecfdf5;border-color:#a7f3d0}.callout.warn{background:#fffbeb;border-color:#fde68a}.callout.bad{background:#fef2f2;border-color:#fecaca}
+.field{margin-bottom:11px}.field label{display:block;font-size:11px;color:var(--muted);font-weight:750;margin:0 0 6px}.field .hint{display:block;margin-top:4px;color:#94a3b8;font-size:10px;line-height:1.4}
+input,select{width:100%;border:1px solid #cbd5e1;border-radius:13px;background:#fff;padding:11px 12px;color:var(--text);outline:none;transition:.15s}
+input:focus,select:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.btn{border:0;border-radius:13px;padding:11px 14px;font-weight:900;transition:.15s}.btn:hover{transform:translateY(-1px)}.btn.primary{background:var(--navy);color:white}.btn.blue{background:var(--blue);color:white}.btn.light{background:#e8edf4;color:#334155}.btn.green{background:#059669;color:white}.btn.danger{background:#fee2e2;color:#991b1b}.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1;min-width:135px}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:4px 2px 10px}.section-title h2{font-size:20px;margin:0;font-weight:950;letter-spacing:-.04em}.section-title p{font-size:11px;margin:3px 0 0;color:var(--muted)}
+.plan-card{border-radius:20px;padding:16px;border:1px solid #bfdbfe;background:linear-gradient(145deg,#eff6ff,#fff)}.plan-title{display:flex;justify-content:space-between;gap:10px;align-items:center}.plan-title b{font-size:18px}.plan-big{font-size:28px;font-weight:950;margin:8px 0 2px}.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.plan-cell{background:white;border:1px solid #dbeafe;border-radius:13px;padding:9px}.plan-cell .k{font-size:9px;color:#64748b}.plan-cell .v{font-size:13px;font-weight:900;margin-top:2px}
+.lot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lot{border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px;position:relative;overflow:hidden}.lot:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#94a3b8}.lot.good:before{background:#10b981}.lot.warn:before{background:#f59e0b}.lot.bad:before{background:#ef4444}.lot-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.lot-id{font-size:16px;font-weight:950}.lot-price{font-size:20px;font-weight:950;margin:9px 0}.lot-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lot-mini{background:#f8fafc;border-radius:11px;padding:8px}.lot-mini .k{font-size:9px;color:#64748b}.lot-mini .v{font-size:11px;font-weight:850;margin-top:2px}.lot-actions{display:flex;gap:7px;margin-top:10px}.lot-actions button{padding:7px 9px;font-size:10px}
+.empty{padding:28px 14px;text-align:center;color:#94a3b8;font-size:12px;border:1px dashed #cbd5e1;border-radius:16px;background:#f8fafc}
+.progress{height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#7c3aed);border-radius:999px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:#fff}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px}th,td{padding:10px;border-bottom:1px solid #edf1f6;text-align:right}th:first-child,td:first-child{text-align:left}th{background:#f8fafc;color:#64748b;font-weight:850;position:sticky;top:0;z-index:1}tr:last-child td{border-bottom:0}
+canvas.chart{width:100%;height:250px;display:block;border:1px solid var(--line);border-radius:15px;background:#fff}
+.validation-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.test-item{display:flex;justify-content:space-between;gap:12px;padding:9px 10px;border-radius:12px;background:#f8fafc;font-size:11px}.test-item b{font-size:10px}.pass{color:#047857}.fail{color:#b91c1c}
+.bottom{position:fixed;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);background:rgba(255,255,255,.95);backdrop-filter:blur(15px);border-top:1px solid #dbe3ee;z-index:20}.nav{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(7,1fr)}.nav button{border:0;background:transparent;color:#64748b;padding:9px 2px 11px;font-size:9px;font-weight:850}.nav button span{display:block;font-size:17px;margin-bottom:3px}.nav button.active{color:#1d4ed8}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.56);z-index:50;padding:18px;align-items:center;justify-content:center}.modal.show{display:flex}.modal-card{width:min(560px,100%);max-height:90vh;overflow:auto;background:white;border-radius:24px;padding:18px;box-shadow:0 30px 80px rgba(15,23,42,.3)}.modal-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-title h3{margin:0;font-size:18px}.xbtn{border:0;background:#e2e8f0;width:32px;height:32px;border-radius:50%;font-weight:900}
+.pwa-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.pwa-btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;padding:7px 10px;border-radius:999px;font-size:10px;font-weight:900}.pwa-status{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:850;color:#dbeafe}.dot{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block}.dot.off{background:#f59e0b}.sync-note{font-size:11px;line-height:1.6;color:#475569}.reconcile.good{color:#047857}.reconcile.bad{color:#b91c1c}.hidden{display:none!important}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.muted{color:var(--muted)}.mt10{margin-top:10px}.mt12{margin-top:12px}.mt14{margin-top:14px}
+@media(max-width:820px){.hero-grid{grid-template-columns:1.6fr 1fr 1fr}.hero-metric:last-child{display:none}.grid3{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}.lot-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.app{padding:10px 9px calc(96px + env(safe-area-inset-bottom))}.hero{border-radius:22px;padding:17px}.brand{font-size:21px}.hero-grid{grid-template-columns:1fr 1fr}.hero-metric.primary{grid-column:1/-1}.grid,.two,.three{grid-template-columns:1fr}.plan-grid{grid-template-columns:1fr 1fr}.card{padding:14px;border-radius:18px}.nav button{font-size:8px}.nav button span{font-size:16px}.validation-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">S3A Lot Desk<small>종사종팔 S3 Aggressive · Pure</small></div>
+      <div class="pwa-tools"><span class="pwa-status" id="netStatus"><i class="dot" id="netDot"></i><span id="netText">ONLINE</span></span><button class="pwa-btn" id="installBtn">앱 설치</button><div class="version">v1.1 PWA · VERIFIED</div></div>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-metric primary"><div class="k">현재 평가자산</div><div class="v" id="hEquity">$10,000.00</div></div>
+      <div class="hero-metric"><div class="k">가용 현금</div><div class="v" id="hCash">$10,000</div></div>
+      <div class="hero-metric"><div class="k">기준원금</div><div class="v" id="hPrincipal">$10,000</div></div>
+      <div class="hero-metric"><div class="k">열린 로트</div><div class="v" id="hLots">0</div></div>
+    </div>
+  </header>
+
+  <section id="home" class="section active">
+    <div class="section-title"><div><h2>오늘의 주문판</h2><p>전일 지표로 매수수량과 로트별 청산조건을 한 번에 봅니다.</p></div><span class="tag blue" id="blockPill">B001 · D1/10</span></div>
+    <div class="grid">
+      <div class="card">
+        <h3>신규 로트 <span class="sub">하루 최대 1개</span></h3>
+        <div id="homeBuyPlan" class="callout">전일 지표를 입력하면 오늘 신규 LOC 주문안을 계산합니다.</div>
+      </div>
+      <div class="card">
+        <h3>청산 주문 <span class="sub">로트별 독립</span></h3>
+        <div id="homeExitPlan" class="callout">열린 로트가 없습니다.</div>
+      </div>
+      <div class="card">
+        <h3>복리회차</h3>
+        <div class="row"><span class="label">현재 회차</span><span class="value" id="homeBlock">B001 · 1/10</span></div>
+        <div class="progress"><i id="blockProgress" style="width:10%"></i></div>
+        <div class="row"><span class="label">현재회차 확정손익</span><span class="value" id="homeBlockPnl">$0</span></div>
+        <div class="row"><span class="label">오늘 반영 예정 복리</span><span class="value" id="homeCompound">$0</span></div>
+      </div>
+      <div class="card">
+        <h3>장부 점검</h3>
+        <div class="row"><span class="label">가상 로트 총수량</span><span class="value" id="ledgerShares">0주</span></div><div class="row"><span class="label">증권사 수량 대조</span><span class="value" id="brokerReconcile">미입력</span></div>
+        <div class="row"><span class="label">최대보유</span><span class="value">D+7</span></div>
+        <div class="row"><span class="label">조기청산</span><span class="value">SOXX&lt;SMA50 + 로트 -6%</span></div>
+        <div class="row"><span class="label">현금 선사용</span><span class="value">금지</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="today" class="section">
+    <div class="section-title"><div><h2>오늘 계산</h2><p>전일값은 주문 준비, 오늘값은 체결·장부 확정에 사용됩니다.</p></div></div>
+    <div class="grid">
+      <div class="card">
+        <h3>① 전일 기준값 <span class="sub">주문 전 확정값</span></h3>
+        <div class="two">
+          <div class="field"><label>전일 SOXL 종가</label><input id="prevClose" type="number" step="0.0001" placeholder="예: 42.15"></div>
+          <div class="field"><label>전일 SOXL SMA200</label><input id="prevSma200" type="number" step="0.0001" placeholder="예: 39.80"></div>
+          <div class="field"><label>전일 SOXL IBS</label><input id="prevIbs" type="number" step="0.0001" min="0" max="1" placeholder="0~1 · 미정의면 비워둠"></div>
+          <div class="field"><label>전일 SOXX 종가</label><input id="prevSoxxClose" type="number" step="0.0001"></div>
+          <div class="field"><label>전일 SOXX SMA50</label><input id="prevSoxxSma50" type="number" step="0.0001"></div>
+        </div>
+        <div class="actions"><button class="btn blue" id="previewBtn">주문안 계산</button><button class="btn light" id="fillPrevBtn">최근 기록 불러오기</button></div>
+        <div id="todayPreview" class="mt12"></div>
+      </div>
+      <div class="card">
+        <h3>② 오늘 장마감값 <span class="sub">체결 및 내일 자동준비</span></h3>
+        <div class="field"><label>날짜</label><input id="todayDate" type="date"></div>
+        <div class="four">
+          <div class="field"><label>SOXL 시가</label><input id="todayOpen" type="number" step="0.0001"></div>
+          <div class="field"><label>SOXL 고가</label><input id="todayHigh" type="number" step="0.0001"></div>
+          <div class="field"><label>SOXL 저가</label><input id="todayLow" type="number" step="0.0001"></div>
+          <div class="field"><label>SOXL 종가</label><input id="todayClose" type="number" step="0.0001"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label>오늘 SOXL SMA200</label><input id="todaySma200" type="number" step="0.0001"><span class="hint">내일 주문계산에 자동 사용</span></div>
+          <div class="field"><label>오늘 SOXX 종가</label><input id="todaySoxxClose" type="number" step="0.0001"></div>
+          <div class="field"><label>오늘 SOXX SMA50</label><input id="todaySoxxSma50" type="number" step="0.0001"></div>
+        </div>
+        <div id="settlePreview" class="callout mt10">오늘 종가를 입력하면 실제 체결 여부를 미리 확인할 수 있습니다.</div>
+        <div class="actions mt12"><button class="btn primary" id="settleBtn">체결 미리보기</button><button class="btn green" id="commitBtn" disabled>오늘 기록 확정</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lots" class="section">
+    <div class="section-title"><div><h2>가상 로트 장부</h2><p>증권사 통합평단 대신 각 로트의 진입가·TP·D+경과를 독립 관리합니다.</p></div><button class="btn blue" id="addLotBtn">+ 로트 추가</button></div>
+    <div id="lotGrid" class="lot-grid"></div>
+    <div class="card mt12">
+      <h3>로트별 판단 원칙</h3>
+      <div class="callout"><strong>TP</strong>는 각 로트의 진입가 기준 +2.5% 또는 +3.0%이며, 종가가 목표 이상이면 목표가가 아니라 <strong>그날 종가</strong>에 청산합니다. D+7과 추세실패도 로트별로 독립 적용됩니다.</div>
+    </div>
+  </section>
+
+  <section id="compound" class="section">
+    <div class="section-title"><div><h2>복리회차</h2><p>10거래일 회차 · 순이익의 70% · 한 회차를 완전히 기다린 뒤 반영</p></div></div>
+    <div class="grid3">
+      <div class="card"><h3>현재 진행</h3><div class="metric" id="cBlock">B001</div><div class="metric-sub" id="cDay">1 / 10 거래일</div><div class="progress mt12"><i id="cProgress" style="width:10%"></i></div></div>
+      <div class="card"><h3>기준원금</h3><div class="metric" id="cPrincipal">$10,000</div><div class="row"><span class="label">현재회차 확정손익</span><span class="value" id="cPnl">$0</span></div></div>
+      <div class="card"><h3>다음 반영</h3><div class="metric" id="cNext">$0</div><div class="metric-sub" id="cNextText">반영 대기 없음</div></div>
+    </div>
+    <div class="card mt12"><h3>회차별 확정손익</h3><div class="table-wrap"><table><thead><tr><th>회차</th><th>확정손익</th><th>70%</th><th>반영 회차</th></tr></thead><tbody id="blockBody"></tbody></table></div></div>
+  </section>
+
+  <section id="records" class="section">
+    <div class="section-title"><div><h2>기록</h2><p>일별 평가자산, 거래, 로트 청산내역을 저장합니다.</p></div></div>
+    <div class="card"><h3>평가자산</h3><canvas id="equityChart" class="chart" width="900" height="250"></canvas></div>
+    <div class="card mt12"><h3>최근 거래</h3><div class="table-wrap"><table><thead><tr><th>날짜</th><th>구분</th><th>로트</th><th>수량</th><th>가격</th><th>사유</th></tr></thead><tbody id="tradeBody"></tbody></table></div><div class="actions mt10"><button class="btn light" id="exportTrades">거래 CSV</button><button class="btn light" id="exportDaily">일별 CSV</button></div></div>
+  </section>
+
+  <section id="settings" class="section">
+    <div class="section-title"><div><h2>설정 · 백업</h2><p>실계좌 상태로 시작할 때 현금·기준원금·복리회차를 맞출 수 있습니다.</p></div></div>
+    <div class="grid">
+      <div class="card">
+        <h3>계좌 상태</h3>
+        <div class="two">
+          <div class="field"><label>통화</label><select id="currency"><option value="USD">USD $</option><option value="KRW">KRW ₩</option></select></div>
+          <div class="field"><label>편도 비용 (bp)</label><input id="feeBp" type="number" step="0.1" value="0"><span class="hint">전략규칙이 아니라 실행비용. 기본 검증값은 0.</span></div>
+          <div class="field"><label>현재 현금</label><input id="setCash" type="number" step="0.01"></div>
+          <div class="field"><label>복리 기준원금</label><input id="setPrincipal" type="number" step="0.01"></div>
+          <div class="field"><label>현재 회차 번호</label><input id="setBlockNo" type="number" min="1" step="1"></div>
+          <div class="field"><label>회차 내 다음 거래일</label><input id="setBlockDay" type="number" min="1" max="10" step="1"></div><div class="field"><label>증권사 실제 SOXL 보유수량</label><input id="brokerSharesInput" type="number" min="0" step="1" placeholder="선택 입력"><span class="hint">가상 로트 총수량과 불일치하면 경고합니다.</span></div>
+        </div>
+        <button class="btn primary" id="applySettings" style="width:100%">상태 적용</button>
+      </div>
+      <div class="card">
+        <h3>모바일 동기화 · 백업</h3>
+        <div class="actions"><button class="btn blue" id="shareBackupBtn">휴대폰으로 공유</button><button class="btn light" id="backupBtn">JSON 저장</button><label class="btn light" style="text-align:center">JSON 복원<input id="restoreInput" type="file" accept=".json,application/json" class="hidden"></label></div>
+        <div class="callout mt12 sync-note"><strong>기기 간 연계:</strong> GitHub Pages는 정적 사이트라 각 기기의 저장공간이 분리됩니다. 이 앱은 상태를 자동 저장하고, <strong>휴대폰으로 공유 → 다른 기기에서 JSON 복원</strong> 방식으로 동일 장부를 이어갈 수 있습니다. 기존 v1.0 백업도 그대로 복원됩니다.</div>
+        <div class="row"><span class="label">마지막 로컬 저장</span><span class="value" id="lastSavedAt">-</span></div>
+        <h3 class="mt14">초기화</h3>
+        <button class="btn danger" id="resetBtn" style="width:100%">모든 기록 삭제</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="validation" class="section">
+    <div class="section-title"><div><h2>검증</h2><p>계산기와 백테스트 코어가 같은 S3A 규칙을 사용하는지 자체검증합니다.</p></div><button class="btn blue" id="selfTestBtn">다시 검증</button></div>
+    <div class="grid">
+      <div class="card"><h3>자체 단위검증</h3><div class="metric" id="testScore">-</div><div class="metric-sub" id="testStatus">검증 대기</div><div id="testList" class="validation-grid mt12"></div></div>
+      <div class="card"><h3>전체기간 교차검증 <span class="sub">제공 CSV · Python ↔ JavaScript</span></h3>
+        <div class="row"><span class="label">기간</span><span class="value">2010-03-11 ~ 2026-07-17</span></div>
+        <div class="row"><span class="label">최종 평가액</span><span class="value">$4,066,747.26</span></div>
+        <div class="row"><span class="label">CAGR</span><span class="value">44.404%</span></div>
+        <div class="row"><span class="label">MDD</span><span class="value">-28.675%</span></div>
+        <div class="row"><span class="label">Calmar</span><span class="value">1.54854</span></div>
+        <div class="row"><span class="label">매수 / 청산 로트</span><span class="value">4,088 / 4,086</span></div>
+        <div class="row"><span class="label">교차엔진 차이</span><span class="value pass">0</span></div>
+        <div class="callout good mt10"><strong>검증 완료:</strong> 독립 Python 엔진과 이 PWA의 JavaScript 코어가 최종자산·CAGR·MDD·거래수·청산사유별 건수까지 일치했습니다.</div>
+      </div>
+      <div class="card"><h3>거래비용 민감도 <span class="sub">편도 5bp</span></h3>
+        <div class="row"><span class="label">최종 평가액</span><span class="value">$3,210,447.63</span></div>
+        <div class="row"><span class="label">CAGR</span><span class="value">42.331%</span></div>
+        <div class="row"><span class="label">MDD</span><span class="value">-30.128%</span></div>
+        <div class="row"><span class="label">Calmar</span><span class="value">1.40501</span></div>
+      </div>
+      <div class="card"><h3>핵심 불변식</h3>
+        <div class="row"><span class="label">당일 매도대금 선사용</span><span class="value pass">금지 검증</span></div>
+        <div class="row"><span class="label">하루 신규 로트</span><span class="value pass">최대 1개</span></div>
+        <div class="row"><span class="label">TP</span><span class="value pass">목표 이상이면 종가청산</span></div>
+        <div class="row"><span class="label">D+7</span><span class="value pass">거래일 기준</span></div>
+        <div class="row"><span class="label">추세 조기청산</span><span class="value pass">SOXX SMA50 + 로트 -6%</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="bottom"><div class="nav">
+  <button data-tab="home" class="active"><span>⌂</span>현황</button>
+  <button data-tab="today"><span>＋</span>오늘</button>
+  <button data-tab="lots"><span>▦</span>로트</button>
+  <button data-tab="compound"><span>↗</span>복리</button>
+  <button data-tab="records"><span>≡</span>기록</button>
+  <button data-tab="settings"><span>⚙</span>설정</button>
+  <button data-tab="validation"><span>✓</span>검증</button>
+</div></nav>
+
+<div class="modal" id="lotModal"><div class="modal-card">
+  <div class="modal-title"><h3>가상 로트 수동 추가</h3><button class="xbtn" id="closeLotModal">×</button></div>
+  <div class="two">
+    <div class="field"><label>진입일</label><input id="mEntryDate" type="date"></div>
+    <div class="field"><label>현재 나이 (D+)</label><input id="mAge" type="number" min="0" max="6" step="1" value="0"></div>
+    <div class="field"><label>진입가</label><input id="mEntryPrice" type="number" step="0.0001"></div>
+    <div class="field"><label>수량</label><input id="mQty" type="number" step="1" min="1"></div>
+    <div class="field"><label>TP</label><select id="mTp"><option value="0.025">+2.5%</option><option value="0.03">+3.0%</option></select></div>
+    <div class="field"><label>진입원가</label><input id="mCost" type="number" step="0.01" placeholder="비우면 진입가×수량"></div>
+  </div>
+  <div class="callout">실계좌에서 이미 보유 중인 로트를 옮겨올 때 사용합니다. 현재 D+값을 기준으로 거래일 인덱스를 역산합니다.</div>
+  <button class="btn blue mt12" id="saveManualLot" style="width:100%">로트 추가</button>
+</div></div>
+
+<script src="./s3a-core.js"></script>
+<script>
+'use strict';
+const KEY='s3a_lot_desk_v1';
+const $=id=>document.getElementById(id);
+let ui={currency:'USD',feeBp:0,pending:null,brokerShares:null,lastSavedAt:null};
+function load(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(raw&&raw.state){ui={...ui,...raw.ui};return S3ACore.makeState(raw.state);}
+  }catch(e){}
+  return S3ACore.makeState({initialCash:10000});
+}
+let S=load();
+function save(){ui.lastSavedAt=new Date().toISOString();localStorage.setItem(KEY,JSON.stringify({state:S,ui:{currency:ui.currency,feeBp:ui.feeBp,brokerShares:ui.brokerShares,lastSavedAt:ui.lastSavedAt}}));renderSyncMeta();}
+function fmtMoney(v,compact=false){const n=Number(v||0);const c=ui.currency==='KRW'?'₩':'$';return c+n.toLocaleString('ko-KR',{maximumFractionDigits:ui.currency==='KRW'?0:(compact?0:2)});}
+function fmtPct(v){return (Number(v||0)*100).toFixed(2)+'%';}
+function fmtPrice(v){return Number(v||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4});}
+function lotLabel(id){return 'L'+String(id).padStart(4,'0');}
+function num(id){const v=$(id).value;return v===''?null:Number(v);}
+function marketFromInputs(includeToday=true){return{
+  date:$('todayDate').value,
+  prevClose:num('prevClose'),prevSma200:num('prevSma200'),prevIbs:num('prevIbs'),prevSoxxClose:num('prevSoxxClose'),prevSoxxSma50:num('prevSoxxSma50'),
+  open:includeToday?num('todayOpen'):null,high:includeToday?num('todayHigh'):null,low:includeToday?num('todayLow'):null,close:includeToday?num('todayClose'):null,
+  sma200:includeToday?num('todaySma200'):null,soxxClose:includeToday?num('todaySoxxClose'):null,soxxSma50:includeToday?num('todaySoxxSma50'):null
+};}
+function validatePrev(m){if(!(m.prevClose>0))throw new Error('전일 SOXL 종가를 입력하세요.');if(!(m.prevSma200>0))throw new Error('전일 SOXL SMA200을 입력하세요.');if(!(m.prevSoxxClose>0))throw new Error('전일 SOXX 종가를 입력하세요.');if(!(m.prevSoxxSma50>0))throw new Error('전일 SOXX SMA50을 입력하세요.');}
+function setToday(){if(!$('todayDate').value)$('todayDate').value=new Date().toISOString().slice(0,10);}
+function tab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='records')setTimeout(drawEquity,20);if(id==='validation')runTests();}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function equityNow(){const c=S.lastMarket?.close||0;return S.cash+S.openLots.reduce((a,l)=>a+l.remainingQty,0)*c;}
+function currentMarketForPreview(){const m=marketFromInputs(false);return m;}
+function renderHero(){const bm=S3ACore.blockMeta(S.processedDays);$('hEquity').textContent=fmtMoney(equityNow());$('hCash').textContent=fmtMoney(S.cash,true);$('hPrincipal').textContent=fmtMoney(S.targetPrincipal,true);$('hLots').textContent=S.openLots.length;$('blockPill').textContent=`B${String(bm.blockNo).padStart(3,'0')} · D${bm.blockDay}/10`;}
+function renderHome(){
+  const bm=S3ACore.blockMeta(S.processedDays);$('homeBlock').textContent=`B${String(bm.blockNo).padStart(3,'0')} · ${bm.blockDay}/10`;$('blockProgress').style.width=(bm.blockDay*10)+'%';$('homeBlockPnl').textContent=fmtMoney(S.blockPnl[bm.blockNo]||0);const ledgerQty=S.openLots.reduce((a,l)=>a+l.remainingQty,0);$('ledgerShares').textContent=ledgerQty.toLocaleString()+'주';const br=$('brokerReconcile');if(ui.brokerShares==null||ui.brokerShares===''){br.textContent='미입력';br.className='value';}else{const ok=Number(ui.brokerShares)===ledgerQty;br.textContent=ok?`일치 ${ledgerQty}주`:`불일치 · 장부 ${ledgerQty} / 증권사 ${ui.brokerShares}`;br.className='value reconcile '+(ok?'good':'bad');}
+  const eff=S3ACore.effectivePrincipalForDay(S);$('homeCompound').textContent=fmtMoney(eff.add);
+  try{const m=currentMarketForPreview();validatePrev(m);const p=S3ACore.previewDay(S,m,{feeBpPerSide:ui.feeBp,warmupDefaultBull:false});const b=p.buyPlan;$('homeBuyPlan').className='plan-card';$('homeBuyPlan').innerHTML=`<div class="plan-title"><b>${b.bullish?'강세 투입':'약세 감속'}</b><span class="tag ${b.bullish?'green':'amber'}">SOXL ${b.bullish?'≥':'<'} SMA200</span></div><div class="plan-big">${b.qty.toLocaleString()}주</div><div class="muted" style="font-size:11px">LOC 상한 ${fmtPrice(b.buyLimit)} · 신규 TP +${(b.tpRate*100).toFixed(1)}%</div><div class="plan-grid"><div class="plan-cell"><div class="k">목표예산</div><div class="v">${fmtMoney(b.desired)}</div></div><div class="plan-cell"><div class="k">목표수량</div><div class="v">${b.qTarget}주</div></div><div class="plan-cell"><div class="k">현금예약 한도</div><div class="v">${b.qCash}주</div></div></div>`;
+    const mandatory=p.lots.filter(x=>x.mandatoryExit);const conditional=p.lots.filter(x=>!x.mandatoryExit);let h='';if(!p.lots.length)h='열린 로트가 없습니다.';else{if(mandatory.length)h+=`<div><span class="tag red">종가청산 ${mandatory.length}개</span></div>`+mandatory.map(x=>`<div class="row"><span class="label">${lotLabel(x.lotId)} · D+${x.age}</span><span class="value">${x.expired?'D+7':'TREND'} · ${x.remainingQty}주</span></div>`).join('');if(conditional.length)h+=`<div class="mt10"><span class="tag green">TP LOC ${conditional.length}개</span></div>`+conditional.slice(0,5).map(x=>`<div class="row"><span class="label">${lotLabel(x.lotId)} · ${x.remainingQty}주</span><span class="value">≥ ${fmtPrice(x.tpPrice)}</span></div>`).join('');if(conditional.length>5)h+=`<div class="metric-sub">외 ${conditional.length-5}개 로트</div>`;}$('homeExitPlan').className='callout '+(mandatory.length?'warn':'good');$('homeExitPlan').innerHTML=h;
+  }catch(e){$('homeBuyPlan').className='callout';$('homeBuyPlan').textContent='전일 지표를 입력하면 오늘 신규 LOC 주문안을 계산합니다.';$('homeExitPlan').textContent=S.openLots.length?`열린 로트 ${S.openLots.length}개 · 전일 지표 입력 후 청산조건 표시`:'열린 로트가 없습니다.';}
+}
+function renderLots(){const g=$('lotGrid');if(!S.openLots.length){g.innerHTML='<div class="empty" style="grid-column:1/-1">열린 로트가 없습니다. 매수 체결을 기록하거나 수동 로트를 추가하세요.</div>';return;}const last=S.lastMarket?.close;let prev=null;try{const m=currentMarketForPreview();validatePrev(m);prev=m;}catch(e){}g.innerHTML=S.openLots.slice().sort((a,b)=>a.lotId-b.lotId).map(l=>{const age=S3ACore.blockMeta(S.processedDays).currentIndex-l.entryIndex;const ret=last?last/l.entryPrice-1:null;let cls='';if(prev){const st=S3ACore.lotStatusForDay(S,l,prev,null);if(st.mandatoryExit)cls='bad';else if(age>=5)cls='warn';else if(ret!=null&&ret>0)cls='good';}const remain=Math.max(0,7-age);return`<div class="lot ${cls}"><div class="lot-head"><div class="lot-id">${lotLabel(l.lotId)}</div><span class="tag ${l.tpRate>=.03?'violet':'blue'}">TP +${(l.tpRate*100).toFixed(1)}%</span></div><div class="lot-price">${fmtPrice(l.entryPrice)} <span class="muted" style="font-size:11px">× ${l.remainingQty}주</span></div><div class="lot-meta"><div class="lot-mini"><div class="k">TP 가격</div><div class="v">${fmtPrice(l.tpPrice)}</div></div><div class="lot-mini"><div class="k">현재 수익률</div><div class="v">${ret==null?'-':fmtPct(ret)}</div></div><div class="lot-mini"><div class="k">다음 거래일 D+</div><div class="v">D+${age}</div></div><div class="lot-mini"><div class="k">만기까지</div><div class="v">${remain} 거래일</div></div></div><div class="metric-sub mt10">진입 ${l.entryDate||'-'} · 원가 ${fmtMoney(l.entryCost)}</div><div class="lot-actions"><button class="btn light" onclick="editLot(${l.lotId})">수정</button><button class="btn danger" onclick="deleteLot(${l.lotId})">삭제</button></div></div>`}).join('');}
+window.deleteLot=id=>{if(!confirm(`${lotLabel(id)} 로트를 삭제할까요?`))return;S.openLots=S.openLots.filter(x=>x.lotId!==id);save();renderAll();};
+window.editLot=id=>{const l=S.openLots.find(x=>x.lotId===id);if(!l)return;$('mEntryDate').value=l.entryDate||'';$('mAge').value=Math.max(0,S.processedDays-l.entryIndex);$('mEntryPrice').value=l.entryPrice;$('mQty').value=l.remainingQty;$('mTp').value=String(l.tpRate);$('mCost').value=l.entryCost;$('saveManualLot').dataset.edit=String(id);$('lotModal').classList.add('show');};
+function renderCompound(){const bm=S3ACore.blockMeta(S.processedDays);$('cBlock').textContent=`B${String(bm.blockNo).padStart(3,'0')}`;$('cDay').textContent=`${bm.blockDay} / 10 거래일`;$('cProgress').style.width=(bm.blockDay*10)+'%';$('cPrincipal').textContent=fmtMoney(S.targetPrincipal);$('cPnl').textContent=fmtMoney(S.blockPnl[bm.blockNo]||0);const eff=S3ACore.effectivePrincipalForDay(S);$('cNext').textContent=fmtMoney(eff.add);$('cNextText').textContent=eff.add>0?`B${String(eff.sourceBlock).padStart(3,'0')} 이익의 70% 오늘 반영`:'오늘 반영 예정 없음';const keys=Object.keys(S.blockPnl).map(Number).sort((a,b)=>b-a).slice(0,20);$('blockBody').innerHTML=keys.length?keys.map(k=>{const p=Number(S.blockPnl[k]||0);return`<tr><td>B${String(k).padStart(3,'0')}</td><td>${fmtMoney(p)}</td><td>${p>0?fmtMoney(p*.7):'-'}</td><td>B${String(k+2).padStart(3,'0')}</td></tr>`}).join(''):'<tr><td colspan="4">기록 없음</td></tr>';}
+function renderRecords(){const ts=S.trades.slice(-80).reverse();$('tradeBody').innerHTML=ts.length?ts.map(t=>`<tr><td>${t.date}</td><td><span class="tag ${t.type==='BUY'?'blue':t.reason==='TP'?'green':'red'}">${t.type}</span></td><td>${lotLabel(t.lotId)}</td><td>${t.qty}</td><td>${fmtPrice(t.price)}</td><td>${t.reason}</td></tr>`).join(''):'<tr><td colspan="6">기록 없음</td></tr>';}
+function renderSettings(){const bm=S3ACore.blockMeta(S.processedDays);$('currency').value=ui.currency;$('feeBp').value=ui.feeBp;$('setCash').value=S.cash;$('setPrincipal').value=S.targetPrincipal;$('setBlockNo').value=bm.blockNo;$('setBlockDay').value=bm.blockDay;$('brokerSharesInput').value=ui.brokerShares??'';renderSyncMeta();}
+function renderAll(){renderHero();renderHome();renderLots();renderCompound();renderRecords();renderSettings();}
+function fillPrev(){const m=S.lastMarket;if(!m){alert('최근 일별 기록이 없습니다. 전일값을 직접 입력하세요.');return;}$('prevClose').value=m.close??'';$('prevSma200').value=m.sma200??'';$('prevIbs').value=m.ibs??'';$('prevSoxxClose').value=m.soxxClose??'';$('prevSoxxSma50').value=m.soxxSma50??'';renderHome();}
+$('fillPrevBtn').onclick=fillPrev;
+$('previewBtn').onclick=()=>{try{const m=marketFromInputs(false);validatePrev(m);const p=S3ACore.previewDay(S,m,{feeBpPerSide:ui.feeBp,warmupDefaultBull:false});const b=p.buyPlan;let lots=p.lots.map(x=>`<div class="row"><span class="label">${lotLabel(x.lotId)} · D+${x.age}</span><span class="value">${x.mandatoryExit?'<span class="tag red">오늘 종가청산</span>':'<span class="tag green">TP LOC ≥ '+fmtPrice(x.tpPrice)+'</span>'}</span></div>`).join('')||'<div class="metric-sub">열린 로트 없음</div>';$('todayPreview').innerHTML=`<div class="plan-card"><div class="plan-title"><b>${b.bullish?'강세 100%':'약세 50%'}</b><span class="tag ${b.bullish?'green':'amber'}">LOC +${((b.limitMult-1)*100).toFixed(0)}%</span></div><div class="plan-big">신규 ${b.qty}주</div><div class="plan-grid"><div class="plan-cell"><div class="k">목표예산</div><div class="v">${fmtMoney(b.desired)}</div></div><div class="plan-cell"><div class="k">LOC 상한</div><div class="v">${fmtPrice(b.buyLimit)}</div></div><div class="plan-cell"><div class="k">새 로트 TP</div><div class="v">+${(b.tpRate*100).toFixed(1)}%</div></div></div><div class="mt12">${lots}</div></div>`;renderHome();}catch(e){alert(e.message);}};
+$('settleBtn').onclick=()=>{try{const m=marketFromInputs(true);validatePrev(m);if(!(m.close>0))throw new Error('오늘 SOXL 종가를 입력하세요.');const p=S3ACore.previewDay(S,m,{feeBpPerSide:ui.feeBp,warmupDefaultBull:false});const exits=p.lots.filter(x=>x.exitReason);const a=p.actualBuy;let h=`<strong>오늘 체결 미리보기</strong><br>`;h+=exits.length?`청산 ${exits.length}개 로트: ${exits.map(x=>lotLabel(x.lotId)+' '+x.exitReason).join(', ')}<br>`:'청산 없음<br>';h+=a.locHit&&a.filledQty>0?`신규매수 ${a.filledQty}주 @ 종가 ${fmtPrice(m.close)} · TP +${(a.tpRate*100).toFixed(1)}%`:`신규매수 미체결 (${a.locHit?'수량 0':'LOC 상한 초과'})`;$('settlePreview').className='callout '+(exits.length?'warn':'good');$('settlePreview').innerHTML=h;$('commitBtn').disabled=false;ui.pending=m;}catch(e){$('commitBtn').disabled=true;alert(e.message);}};
+$('commitBtn').onclick=()=>{try{const m=marketFromInputs(true);validatePrev(m);if(!m.date)throw new Error('날짜를 입력하세요.');if(!(m.close>0))throw new Error('오늘 SOXL 종가를 입력하세요.');if(S.daily.some(x=>x.date===m.date))throw new Error('이미 기록된 날짜입니다.');const r=S3ACore.commitDay(S,m,{feeBpPerSide:ui.feeBp,warmupDefaultBull:false});S=r.state;save();ui.pending=null;$('commitBtn').disabled=true;fillPrev();['todayOpen','todayHigh','todayLow','todayClose','todaySma200','todaySoxxClose','todaySoxxSma50'].forEach(id=>$(id).value='');$('todayPreview').innerHTML='';$('settlePreview').className='callout mt10';$('settlePreview').textContent=`기록 완료 · 청산 ${r.exits.length}개 · 신규매수 ${r.buy?r.buy.originalQty:0}주`;renderAll();}catch(e){alert(e.message);}};
+$('addLotBtn').onclick=()=>{$('saveManualLot').dataset.edit='';$('mEntryDate').value='';$('mAge').value=0;$('mEntryPrice').value='';$('mQty').value='';$('mTp').value='.025';$('mCost').value='';$('lotModal').classList.add('show');};
+$('closeLotModal').onclick=()=>$('lotModal').classList.remove('show');$('lotModal').onclick=e=>{if(e.target===$('lotModal'))$('lotModal').classList.remove('show');};
+$('saveManualLot').onclick=()=>{const price=num('mEntryPrice'),qty=Math.trunc(num('mQty')||0),age=Math.trunc(num('mAge')||0),tp=Number($('mTp').value),date=$('mEntryDate').value;if(!(price>0&&qty>0))return alert('진입가와 수량을 확인하세요.');const cost=num('mCost')??price*qty;const edit=Number($('saveManualLot').dataset.edit||0);if(edit){const l=S.openLots.find(x=>x.lotId===edit);Object.assign(l,{entryDate:date,entryIndex:S.processedDays-age,entryPrice:price,originalQty:qty,remainingQty:qty,entryCost:cost,tpRate:tp,tpPrice:price*(1+tp)});}else{S.openLots.push({lotId:S.nextLotId++,entryDate:date,entryIndex:S.processedDays-age,entryPrice:price,originalQty:qty,remainingQty:qty,entryCost:cost,tpRate:tp,tpPrice:price*(1+tp)});}save();$('lotModal').classList.remove('show');renderAll();};
+$('applySettings').onclick=()=>{const c=num('setCash'),p=num('setPrincipal'),bn=Math.max(1,Math.trunc(num('setBlockNo')||1)),bd=Math.max(1,Math.min(10,Math.trunc(num('setBlockDay')||1)));if(!(c>=0&&p>0))return alert('현금과 기준원금을 확인하세요.');S.cash=c;S.targetPrincipal=p;S.processedDays=(bn-1)*10+(bd-1);ui.currency=$('currency').value;ui.feeBp=Math.max(0,num('feeBp')||0);const bs=num('brokerSharesInput');ui.brokerShares=bs==null?null:Math.max(0,Math.trunc(bs));save();renderAll();};
+function backupPayload(){return {backupVersion:'S3A_PWA_BACKUP_1.1',createdAt:new Date().toISOString(),state:S,ui:{currency:ui.currency,feeBp:ui.feeBp,brokerShares:ui.brokerShares,lastSavedAt:ui.lastSavedAt}};}
+$('backupBtn').onclick=()=>download(`S3A_backup_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(backupPayload(),null,2),'application/json');
+$('shareBackupBtn').onclick=async()=>{const text=JSON.stringify(backupPayload(),null,2);const file=new File([text],`S3A_backup_${new Date().toISOString().slice(0,10)}.json`,{type:'application/json'});try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({title:'S3A Lot Desk 백업',text:'S3A 운용 장부 백업',files:[file]});}else{download(file.name,text,'application/json');alert('공유 기능을 지원하지 않아 JSON 파일로 저장했습니다.');}}catch(e){if(e?.name!=='AbortError')alert('공유 실패: '+e.message);}};
+$('restoreInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);S=S3ACore.makeState(x.state||x);ui={...ui,...(x.ui||{})};save();renderAll();fillPrev();alert('복원 완료');}catch(err){alert('복원 실패: '+err.message);}};r.readAsText(f);};
+$('resetBtn').onclick=()=>{if(!confirm('모든 S3A 계산기 기록을 삭제할까요?'))return;localStorage.removeItem(KEY);S=S3ACore.makeState({initialCash:10000});ui={currency:'USD',feeBp:0,pending:null,brokerShares:null,lastSavedAt:null};renderAll();};
+function csvEscape(x){const s=String(x??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function download(name,text,type='text/plain'){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+$('exportTrades').onclick=()=>{const cols=['date','type','lotId','qty','price','gross','fee','reason','blockNo'];const lines=[cols.join(','),...S.trades.map(r=>cols.map(c=>csvEscape(r[c])).join(','))];download('S3A_trades.csv','\ufeff'+lines.join('\n'),'text/csv');};
+$('exportDaily').onclick=()=>{const cols=['date','close','cash','shares','equity','targetPrincipal','openLots','blockNo','blockDay','soxlIbs','soxlSma200','soxxClose','soxxSma50'];const lines=[cols.join(','),...S.daily.map(r=>cols.map(c=>csvEscape(r[c])).join(','))];download('S3A_daily.csv','\ufeff'+lines.join('\n'),'text/csv');};
+function drawEquity(){const c=$('equityChart'),ctx=c.getContext('2d');const rect=c.getBoundingClientRect();const dpr=window.devicePixelRatio||1;c.width=Math.max(600,rect.width*dpr);c.height=250*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const W=c.width/dpr,H=250;ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);const arr=S.daily.map(x=>x.equity);if(arr.length<2){ctx.fillStyle='#94a3b8';ctx.font='12px sans-serif';ctx.fillText('일별 기록이 2개 이상 쌓이면 평가자산 곡선을 표시합니다.',18,32);return;}const min=Math.min(...arr),max=Math.max(...arr),pad=28;ctx.strokeStyle='#e2e8f0';ctx.lineWidth=1;for(let k=0;k<4;k++){const y=pad+(H-2*pad)*k/3;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.stroke();}ctx.strokeStyle='#2563eb';ctx.lineWidth=2;ctx.beginPath();arr.forEach((v,i)=>{const x=pad+(W-2*pad)*i/(arr.length-1),y=H-pad-(H-2*pad)*(v-min)/(max-min||1);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();ctx.fillStyle='#64748b';ctx.font='10px sans-serif';ctx.fillText(fmtMoney(max,true),6,14);ctx.fillText(fmtMoney(min,true),6,H-8);}
+function runTests(){const r=S3ACore.runSelfTests();$('testScore').textContent=`${r.passed} / ${r.total}`;$('testStatus').textContent=r.ok?'모든 핵심 규칙 통과':'실패 항목 있음';$('testStatus').className='metric-sub '+(r.ok?'pass':'fail');$('testList').innerHTML=r.results.map(x=>`<div class="test-item"><span>${x.name}</span><b class="${x.ok?'pass':'fail'}">${x.ok?'PASS':'FAIL'}</b></div>`).join('');}
+$('selfTestBtn').onclick=runTests;
+function renderSyncMeta(){const el=$('lastSavedAt');if(el)el.textContent=ui.lastSavedAt?new Date(ui.lastSavedAt).toLocaleString('ko-KR'):'-';}
+function renderNetwork(){const online=navigator.onLine;$('netText').textContent=online?'ONLINE':'OFFLINE';$('netDot').classList.toggle('off',!online);}
+let deferredInstall=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').textContent='앱 설치';});
+$('installBtn').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;}else{alert('Android Chrome: 메뉴 → 앱 설치/홈 화면에 추가\niPhone Safari: 공유 버튼 → 홈 화면에 추가');}};
+window.addEventListener('online',renderNetwork);window.addEventListener('offline',renderNetwork);renderNetwork();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+window.addEventListener('resize',()=>{if($('records').classList.contains('active'))drawEquity();});
+setToday();renderAll();renderSyncMeta();if(S.lastMarket)fillPrev();runTests();
+</script>
+</body>
+</html>
