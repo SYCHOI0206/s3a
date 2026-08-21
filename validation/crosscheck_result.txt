@@ -1,0 +1,19 @@
+FEE 0 PASS
+final_equity=4066747.2600000007
+cagr=0.44404046884611614
+mdd=-0.28674784507236695
+calmar=1.5485398634261855
+max_daily_diff cash=0 shares=0 equity=0 targetPrincipal=0 openLots=0
+trade_mismatches=0
+
+FEE 5 PASS
+final_equity=3210447.633330001
+cagr=0.42330981598134576
+mdd=-0.3012849598388294
+calmar=1.4050147614663302
+max_daily_diff cash=0 shares=0 equity=0 targetPrincipal=0 openLots=0
+trade_mismatches=0
+
+CORE_SELF_TEST 20/20 PASS
+LEDGER_SELF_TEST 17/17 PASS
+CROSSCHECK_PASS

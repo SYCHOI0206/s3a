@@ -1,5 +1,5 @@
-const CACHE='s3a-lot-desk-pwa-v1.1.0';
-const APP_SHELL=['./','./index.html','./s3a-core.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+const CACHE='s3a-lot-desk-pwa-v1.2.0';
+const APP_SHELL=['./','./index.html','./s3a-core.js','./s3a-ledger.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(APP_SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{

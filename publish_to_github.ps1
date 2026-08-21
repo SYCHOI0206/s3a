@@ -17,7 +17,7 @@ if (-not (Test-Path ".git")) {
 git add .
 $changes = git status --porcelain
 if ($changes) {
-  git commit -m "Deploy S3A Mobile PWA v1.1"
+  git commit -m "Deploy S3A Mobile PWA v1.2"
 }
 
 git branch -M main

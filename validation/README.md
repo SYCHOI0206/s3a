@@ -1,7 +1,8 @@
-# 재검증 자료
+# validation
 
-`reference_metrics.json`은 현재 제공된 SOXL/SOXX CSV로 2026-08-20에 다시 계산한 회귀 기준값입니다.
+v1.2 검증 산출물입니다.
 
-원시 시장 CSV는 공개 GitHub 패키지에 포함하지 않았습니다. 이는 앱 구동에 필요하지 않으며, 검증 데이터의 출처/배포권과 저장소 용량을 분리하기 위한 것입니다.
+- `reference_metrics.json`: 전체기간 회귀 기준값
+- `crosscheck_result.txt`: S3ACore와 S3ALedger를 동일 이론체결로 실행한 0bp / 5bp 교차검증 결과
 
-앱의 `검증` 탭에서 20개 핵심 단위테스트를 언제든 실행할 수 있습니다.
+개발 검증에서는 제공된 SOXL/SOXX CSV를 임시 JSON으로 변환해 `crosscheck.js`를 실행했습니다. 사용자 패키지에는 원본 시장데이터를 포함하지 않습니다.

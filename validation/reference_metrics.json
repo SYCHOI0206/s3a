@@ -30,5 +30,12 @@
     "tp_exits": 2802,
     "d7_exits": 546,
     "trend_exits": 738
+  },
+  "app_version": "1.2",
+  "core_self_tests": "20/20 PASS",
+  "ledger_self_tests": "17/17 PASS",
+  "full_crosscheck": {
+    "fee_0bp": "daily state exact, trade mismatches 0",
+    "fee_5bp": "daily state exact, trade mismatches 0"
   }
 }
